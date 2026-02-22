@@ -1,6 +1,8 @@
+local capabilities = require('cmp_nvim_lsp').default_capabilities()
+
 vim.lsp.config('rust_analyzer', {
 	cmd = {"/home/mateus/.cargo/bin/rust-analyzer"},
-	capabilities = {},
+	capabilities = capabilities,
 	filetypes = { "rust" },
 	settings = {
 		['rust-analyzer'] = {
@@ -14,9 +16,7 @@ vim.lsp.config('rust_analyzer', {
 	end
 })
 
-vim.lsp.enable("rust_analyzer")
-
--- Fix for rust_analyzer error -32802
+----[[[
 for _, method in ipairs({ 'textDocument/diagnostic', 'workspace/diagnostic' }) do
     local default_diagnostic_handler = vim.lsp.handlers[method]
     vim.lsp.handlers[method] = function(err, result, context, config)
@@ -26,4 +26,6 @@ for _, method in ipairs({ 'textDocument/diagnostic', 'workspace/diagnostic' }) d
         return default_diagnostic_handler(err, result, context, config)
     end
 end
+----]]]
 
+vim.lsp.enable('rust_analyzer')
